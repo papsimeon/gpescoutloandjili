@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Sans+3:wght@400;600;700&display=swap"><link rel="stylesheet" href="css/style.css"><link rel="icon" href="img/logo-gsl.png">
+<title>Galerie du 30e anniversaire | Groupe Scout de Loandjili</title></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="img/logo-gsl.png" alt=""><span>Groupe Scout de Loandjili<small>Éclaireurs Unionistes du Congo</small></span></a>
+<nav class="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="index.html#activites">Activités</a><a href="galerie.html" aria-current="page">Galerie</a></nav></div></header>
+<div class="pagehead"><div class="wrap"><div class="eyebrow">1996 – 2026</div><h1>Catalogue du 30<sup>e</sup> anniversaire</h1><p>Affiches, attestations et souvenirs de la célébration des trente ans du Groupe Scout de Loandjili.</p></div></div>
+<main><section style="padding:48px 0 72px"><div class="wrap"><div class="filters" id="f" role="group" aria-label="Filtrer"></div><div class="gal" id="g"></div>
+<div class="note">Fait par <b> Simestance MBADINGA "Chef Simé"</b> <i>Diplômé en informatique avec une spécialisation en génie logiciel et Certifié en Data Science à Duke University USA.  06 851 21 18 / pmbadinga@bcicongo.com / simestance@gmail.com </i><code></code> <code></code></div></div></section></main>
+<div class="lb" id="lb" role="dialog" aria-label="Image agrandie"><button id="x" aria-label="Fermer">×</button><img alt=""><p></p></div>
+<footer><div class="wrap"><img src="img/logo-gsl.png" alt=""><div><b>Groupe Scout de Loandjili</b><br>Éclaireurs Unionistes du Congo · Province du Littoral</div><div><i>Ensemble pour un monde meilleur</i></div><div class="cp">© 2026 Groupe Scout de Loandjili. Tous droits réservés.</div></div></footer>
+<script src="js/photos.js"></script><script>
+var P=window.PHOTOS,g=document.getElementById('g'),f=document.getElementById('f'),lb=document.getElementById('lb'),cur='Tout';
+function draw(){g.innerHTML='';P.filter(function(p){return cur=='Tout'||p.cat==cur}).forEach(function(p){
+ var e=document.createElement('figure');e.tabIndex=0;e.innerHTML='<div><img loading="lazy" src="img/30e/'+p.file+'-mini.jpg" onerror="this.onerror=null;this.src=\'img/30e/'+p.file+'.jpg\'" alt="'+p.title+'"></div><figcaption><span>'+p.cat+'</span>'+p.title+'</figcaption>';
+ var o=function(){lb.querySelector('img').src='img/30e/'+p.file+'.jpg';lb.querySelector('img').alt=p.title;lb.querySelector('p').textContent=p.title;lb.classList.add('on')};
+ e.onclick=o;e.onkeydown=function(k){if(k.key=='Enter')o()};g.appendChild(e)})}
+['Tout'].concat(P.map(function(p){return p.cat}).filter(function(c,i,a){return a.indexOf(c)==i})).forEach(function(c){
+ var b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c==cur);b.onclick=function(){cur=c;[].forEach.call(f.children,function(x){x.setAttribute('aria-pressed',x==b)});draw()};f.appendChild(b)});
+draw();document.getElementById('x').onclick=function(){lb.classList.remove('on')};lb.onclick=function(e){if(e.target==lb)lb.classList.remove('on')};
+document.onkeydown=function(e){if(e.key=='Escape')lb.classList.remove('on')};
+</script></body></html>
